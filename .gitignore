@@ -1,0 +1,15 @@
+.web
+.states
+.venv/
+.web/
+.states/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.log
+assets/external/
+# generated from SITE_URL at build time
+assets/robots.txt
+.claude/
