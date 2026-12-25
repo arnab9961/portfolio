@@ -88,3 +88,27 @@ dropped, and rotate their own logs.
 Set `SITE_URL=http://localhost:8080` and a secret key in `.env`, set
 `REFLEX_TRUSTED_PROXY_HOPS=1`, run `docker compose up -d --build`, then open
 http://localhost:8080.
+
+---
+
+# Deploying to Vercel
+
+Vercel builds `Dockerfile.vercel` and runs it as one container that serves both
+the pages and the Reflex websocket. Without that file the build fails with
+`PYTHON_ENTRYPOINT_NOT_FOUND`.
+
+1. Commit and push `Dockerfile.vercel`.
+2. In the Vercel project, set the Framework Preset to **Container** if it is not
+   already, and leave Fluid compute on (websockets need it).
+3. Add the environment variable `REFLEX_SECRET_KEY` (at least 32 random bytes).
+   Add the `SMTP_*` variables if you want the contact form.
+4. Deploy. Then put your real address in the two `ARG SITE_URL=` lines of
+   `Dockerfile.vercel`, commit and push again, so canonical links and the sitemap
+   are correct.
+
+Differences from the VPS setup:
+
+- A websocket is closed at the function's maximum duration and reconnects; an
+  idle site may start slowly on the next visit.
+- The contact form's rate limit is per running instance, so it is weaker.
+- The security headers in `deploy/nginx/` are not applied.
